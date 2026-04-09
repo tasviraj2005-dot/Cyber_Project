@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Result</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+background: linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.card{
+border-radius:20px;
+padding:30px;
+width:400px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card shadow bg-white text-center">
+
+{% if label == "FAKE" %}
+<h2 class="badge bg-danger p-3">FAKE</h2>
+{% elif label == "SUSPICIOUS" %}
+<h2 class="badge bg-warning p-3">SUSPICIOUS</h2>
+{% else %}
+<h2 class="badge bg-success p-3">REAL</h2>
+{% endif %}
+
+<hr>
+
+<p><b>Score:</b> {{score}}</p>
+<p><b>Reasons:</b><br>{{reasons}}</p>
+
+<a href="/" class="btn btn-dark mt-3">Check Another</a>
+
+</div>
+
+</body>
+</html>
